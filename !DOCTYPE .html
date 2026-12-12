@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>???????? + ????????? ????????</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 30px;
+    }
+    .container {
+        background: white;
+        padding: 25px;
+        width: 450px;
+        margin: auto;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #ccc;
+    }
+    select, input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+        border: 1px solid #aaa;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    #result {
+        margin-top: 20px;
+        padding: 15px;
+        background: #e8f4ff;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>10 ????? ???????? + ?????????? ?????</h2>
+
+    <label>??? ??????:</label>
+    <select id="country">
+        <option value="">-- ????? ??????? ?? --</option>
+        <option value="usa">???</option>
+        <option value="uk">?????</option>
+        <option value="germany">??????</option>
+        <option value="japan">????</option>
+        <option value="korea">????</option>
+        <option value="canada">?????</option>
+        <option value="australia">????????</option>
+        <option value="china">?????</option>
+        <option value="france">?????</option>
+        <option value="sweden">????</option>
+    </select>
+
+    <label>????????? ?????:</label>
+    <input type="text" id="major" placeholder="?????: Software Engineer">
+
+    <button onclick="showInfo()">???????? ?????</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    const salaryData = {
+        usa: { monthly: 7000, yearly: 84000 },
+        uk: { monthly: 4500, yearly: 54000 },
+        germany: { monthly: 4000, yearly: 48000 },
+        japan: { monthly: 3800, yearly: 45600 },
+        korea: { monthly: 3500, yearly: 42000 },
+        canada: { monthly: 4800, yearly: 57600 },
+        australia: { monthly: 5000, yearly: 60000 },
+        china: { monthly: 2000, yearly: 24000 },
+        france: { monthly: 3900, yearly: 46800 },
+        sweden: { monthly: 4300, yearly: 51600 }
+    };
+
+    function showInfo() {
+        const country = document.getElementById("country").value;
+        const major = document.getElementById("major").value;
+
+        if (!country || !major) {
+            document.getElementById("result").innerHTML =
+                "<b>?? ??? ????? ????????? ???????? ?? ??????? ??.</b>";
+            return;
+        }
+
+        const salary = salaryData[country];
+
+        document.getElementById("result").innerHTML =
+            `<h3>????????: ${major}</h3>
+             <p>????: <b>${salary.monthly.toLocaleString()}$</b></p>
+             <p>????: <b>${salary.yearly.toLocaleString()}$</b></p>
+             <p>??????????? ????????: <i>?????? ????? ????? ???? ??????????? ??????? ????? ?????????.</i></p>`;
+    }
+</script>
+
+</body>
+</html>
